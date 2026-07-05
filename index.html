@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هنا القاهرة — نظام الكاشير</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maroon:#8B1A1A; --maroon-dark:#6E1414; --gold:#C9A24B;
+  --cream:#F7F1E3; --ink:#2A1810;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{min-height:100%;font-family:'Cairo',sans-serif;color:var(--ink);background:var(--cream);}
+
+/* ── HEADER ── */
+header{
+  background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));
+  color:#fff;padding:28px 24px 32px;text-align:center;
+  position:relative;overflow:hidden;
+}
+header::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.logo-circle{
+  width:80px;height:80px;border-radius:50%;background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:38px;margin:0 auto 16px;border:3px solid rgba(255,255,255,.3);
+  position:relative;z-index:1;
+}
+header h1{font-size:28px;font-weight:900;position:relative;z-index:1;}
+header p{font-size:14px;color:rgba(255,255,255,.75);margin-top:6px;font-weight:600;position:relative;z-index:1;}
+
+/* ── MAIN ── */
+main{max-width:580px;margin:0 auto;padding:28px 20px 60px;}
+
+/* ── DOWNLOAD CARD ── */
+.dl-card{
+  background:#fff;border-radius:18px;
+  border:3px solid var(--gold);
+  padding:28px 24px;margin-bottom:24px;text-align:center;
+  box-shadow:0 8px 32px rgba(139,26,26,.10);
+}
+.dl-card h2{font-size:20px;font-weight:900;color:var(--maroon);margin-bottom:8px;}
+.dl-card p{font-size:13px;color:#7a6a52;font-weight:600;line-height:1.7;margin-bottom:22px;}
+.btn-dl{
+  display:block;width:100%;
+  background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));
+  color:#fff;border:none;border-radius:13px;
+  padding:18px;font-size:18px;font-weight:900;
+  font-family:'Cairo',sans-serif;cursor:pointer;
+  box-shadow:0 6px 20px rgba(139,26,26,.30);
+  transition:transform .1s,box-shadow .1s;
+  text-decoration:none;
+}
+.btn-dl:active{transform:scale(.98);box-shadow:0 3px 10px rgba(139,26,26,.20);}
+.dl-meta{font-size:11px;color:#9a8568;font-weight:600;margin-top:10px;}
+
+/* ── STEPS ── */
+.steps{background:#fff;border-radius:16px;border:2px solid #e6d9be;padding:22px 20px;margin-bottom:20px;}
+.steps h3{font-size:15px;font-weight:900;color:var(--maroon);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.step{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;}
+.step:last-child{margin-bottom:0;}
+.step-num{
+  min-width:32px;height:32px;border-radius:50%;
+  background:var(--maroon);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:900;flex-shrink:0;margin-top:2px;
+}
+.step-body{flex:1;}
+.step-title{font-size:14px;font-weight:800;color:var(--ink);line-height:1.4;}
+.step-desc{font-size:12px;color:#9a8568;font-weight:600;margin-top:3px;line-height:1.6;}
+.step-tip{
+  display:inline-block;margin-top:6px;
+  background:#fff3cd;border:1px solid #f0ad4e;border-radius:7px;
+  padding:4px 10px;font-size:11px;font-weight:700;color:#856404;
+}
+
+/* ── NOTES ── */
+.notes{background:#f0f8f0;border:2px solid #6B8E4E;border-radius:14px;padding:18px 16px;margin-bottom:20px;}
+.notes h3{font-size:14px;font-weight:900;color:#3d5c28;margin-bottom:12px;}
+.note-item{font-size:13px;font-weight:700;color:#3d5c28;margin-bottom:8px;display:flex;gap:8px;line-height:1.5;}
+.note-item:last-child{margin-bottom:0;}
+
+/* ── BROWSERS ── */
+.browsers{background:#fff;border-radius:14px;border:2px solid #e6d9be;padding:18px 16px;text-align:center;}
+.browsers h3{font-size:13px;font-weight:800;color:#9a8568;margin-bottom:12px;}
+.browser-row{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
+.browser{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:800;}
+.browser .icon{font-size:28px;}
+.browser.ok .label{color:var(--maroon);background:#fde8e0;padding:2px 8px;border-radius:5px;}
+.browser.warn .label{color:#856404;background:#fff3cd;padding:2px 8px;border-radius:5px;}
+
+/* ── FOOTER ── */
+footer{text-align:center;font-size:11px;color:#b0a08a;padding:20px;font-weight:600;}
+
+@media(max-width:480px){
+  header h1{font-size:22px;}
+  .dl-card{padding:20px 16px;}
+  .btn-dl{font-size:16px;padding:15px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-circle">🎩</div>
+  <h1>هنا القاهرة</h1>
+  <p>نظام الكاشير — نسخة مجانية للمطعم</p>
+</header>
+
+<main>
+
+  <!-- DOWNLOAD -->
+  <div class="dl-card">
+    <h2>⬇️ تنزيل نظام الكاشير</h2>
+    <p>
+      ملف واحد فقط — بيشتغل على أي جهاز بدون إنترنت<br>
+      البيانات بتتحفظ على جهازك مباشرة
+    </p>
+    <a class="btn-dl" href="هنا-القاهرة-كاشير.html" download="هنا-القاهرة-كاشير.html">
+      ⬇️ تنزيل البرنامج
+    </a>
+    <div class="dl-meta">حجم الملف · HTML واحد فقط · لا يحتاج تثبيت</div>
+  </div>
+
+  <!-- STEPS -->
+  <div class="steps">
+    <h3>📋 خطوات التشغيل</h3>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">نزّل الملف</div>
+        <div class="step-desc">اضغط زر التنزيل فوق — هيتنزل ملف HTML على جهازك</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">افتحه من جهازك مباشرة</div>
+        <div class="step-desc">روح لمجلد التنزيلات وافتح الملف بـ Chrome أو Edge</div>
+        <span class="step-tip">⚠️ لا تفتحه من المتصفح مباشرة — افتحه من الملف</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">اربط ملف البيانات</div>
+        <div class="step-desc">في أول تشغيل هيطلب منك تحدد مكان على الجهاز لحفظ البيانات — اختار مجلد مناسب واعمل ملف جديد</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">ابدأ الشغل 🎉</div>
+        <div class="step-desc">كل عملية بيع هتتحفظ أوتوماتيك — حتى لو أغلقت المتصفح أو الجهاز</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="notes">
+    <h3>✅ مميزات النظام</h3>
+    <div class="note-item"><span>💾</span><span>البيانات بتتحفظ على جهازك — مش على الإنترنت</span></div>
+    <div class="note-item"><span>📱</span><span>يشتغل على الكمبيوتر والموبايل</span></div>
+    <div class="note-item"><span>🔌</span><span>يشتغل بدون إنترنت بعد التنزيل</span></div>
+    <div class="note-item"><span>📊</span><span>تقارير يومية وسجل كامل للفواتير</span></div>
+    <div class="note-item"><span>🍽️</span><span>إدارة المنيو والمستخدمين للمدير</span></div>
+  </div>
+
+  <!-- BROWSERS -->
+  <div class="browsers">
+    <h3>المتصفحات المدعومة لحفظ الملفات</h3>
+    <div class="browser-row">
+      <div class="browser ok">
+        <span class="icon">🟢</span>
+        <span>Chrome</span>
+        <span class="label">ممتاز</span>
+      </div>
+      <div class="browser ok">
+        <span class="icon">🟢</span>
+        <span>Edge</span>
+        <span class="label">ممتاز</span>
+      </div>
+      <div class="browser warn">
+        <span class="icon">🟡</span>
+        <span>Firefox</span>
+        <span class="label">جزئي</span>
+      </div>
+      <div class="browser warn">
+        <span class="icon">🟡</span>
+        <span>Safari</span>
+        <span class="label">موبايل فقط</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>هنا القاهرة · نظام الكاشير · جميع الحقوق محفوظة</footer>
+
+</body>
+</html>
